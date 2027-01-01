@@ -40,7 +40,7 @@ export default function DestinationCard({ dest, from }: { dest: Destination; fro
           </div>
 
           {from > 0 && (
-            <div className="absolute top-4 right-4 bg-white text-gray-900 text-xs font-bold px-3 py-1 rounded-full shadow">
+            <div className="absolute top-4 right-4 bg-white text-emerald-700 text-xs font-bold px-3 py-1 rounded-full shadow">
               <span className="font-normal text-gray-500">from </span>
               {formatPrice(from)}
             </div>
@@ -58,7 +58,7 @@ export default function DestinationCard({ dest, from }: { dest: Destination; fro
           <div className="flex items-start justify-between gap-3 mb-1">
             <h3 className="text-lg font-bold text-gray-900 leading-snug">{dest.name}</h3>
             <span className="flex items-center gap-1 text-xs text-gray-500 flex-shrink-0 mt-1">
-              <Star className="w-3.5 h-3.5 fill-gray-900 text-gray-900" />
+              <Star className="w-3.5 h-3.5 fill-yellow-400 text-yellow-400" />
               <span className="font-semibold text-gray-900">{dest.rating}</span>
               <span className="text-gray-400">({dest.reviews})</span>
             </span>
@@ -70,13 +70,13 @@ export default function DestinationCard({ dest, from }: { dest: Destination; fro
           {/* Meta row */}
           <div className="flex flex-wrap gap-x-4 gap-y-2 mt-4 text-xs text-gray-500">
             <span className="inline-flex items-center gap-1.5">
-              <Package className="w-3.5 h-3.5" /> {dest.tripCount} packages
+              <Package className="w-3.5 h-3.5 text-sky-500" /> {dest.tripCount} packages
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <MountainSnow className="w-3.5 h-3.5" /> {dest.difficulty}
+              <MountainSnow className="w-3.5 h-3.5 text-emerald-500" /> {dest.difficulty}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <CalendarDays className="w-3.5 h-3.5" /> {dest.bestTime}
+              <CalendarDays className="w-3.5 h-3.5 text-violet-500" /> {dest.bestTime}
             </span>
           </div>
 

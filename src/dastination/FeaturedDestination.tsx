@@ -36,12 +36,12 @@ export default async function FeaturedDestination() {
             <div className="absolute bottom-5 left-5 right-5 bg-white/90 backdrop-blur-sm rounded-2xl px-5 py-4 flex items-center justify-between">
               <div>
                 <p className="text-xs text-gray-500">Packages from</p>
-                <p className="text-2xl font-bold text-gray-900">
+                <p className="text-2xl font-bold text-emerald-700">
                   {formatPrice(from)}
                 </p>
               </div>
               <div className="flex items-center gap-1.5 text-sm">
-                <Star className="w-4 h-4 fill-gray-900 text-gray-900" />
+                <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
                 <span className="font-bold text-gray-900">{featured.rating}</span>
                 <span className="text-gray-500">({featured.reviews} reviews)</span>
               </div>
@@ -60,13 +60,13 @@ export default async function FeaturedDestination() {
 
             <div className="grid grid-cols-2 gap-3 mb-6">
               {[
-                { icon: MapPin,       label: 'Region',     value: featured.region                 },
-                { icon: Package,      label: 'Packages',   value: `${featured.tripCount} trips`   },
-                { icon: MountainSnow, label: 'Difficulty', value: featured.difficulty             },
-                { icon: CalendarDays, label: 'Best Time',  value: featured.bestTime               },
+                { icon: MapPin,       color: 'text-rose-500',    label: 'Region',     value: featured.region               },
+                { icon: Package,      color: 'text-sky-500',     label: 'Packages',   value: `${featured.tripCount} trips` },
+                { icon: MountainSnow, color: 'text-emerald-500', label: 'Difficulty', value: featured.difficulty           },
+                { icon: CalendarDays, color: 'text-violet-500',  label: 'Best Time',  value: featured.bestTime             },
               ].map((item) => (
                 <div key={item.label} className="bg-white rounded-xl px-4 py-3 border border-gray-100">
-                  <item.icon className="w-4 h-4 text-gray-400 mb-1.5" />
+                  <item.icon className={`w-4 h-4 mb-1.5 ${item.color}`} />
                   <p className="text-[11px] uppercase tracking-widest text-gray-400">{item.label}</p>
                   <p className="text-sm font-semibold text-gray-900 mt-0.5">{item.value}</p>
                 </div>
@@ -76,7 +76,7 @@ export default async function FeaturedDestination() {
             <ul className="space-y-2 mb-8">
               {featured.highlights.slice(0, 4).map((h) => (
                 <li key={h} className="flex items-start gap-3 text-sm text-gray-700">
-                  <span className="mt-0.5 w-5 h-5 rounded-full bg-gray-900 text-white text-xs flex items-center justify-center flex-shrink-0">
+                  <span className="mt-0.5 w-5 h-5 rounded-full bg-emerald-600 text-white text-xs flex items-center justify-center flex-shrink-0">
                     ✓
                   </span>
                   {h}

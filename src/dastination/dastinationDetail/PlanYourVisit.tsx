@@ -4,9 +4,9 @@ import type { Destination } from '@/src/data/destinations'
 /** Practical planning info: getting there, when to go, tips and what to eat. */
 export default function PlanYourVisit({ dest }: { dest: Destination }) {
   const routes = [
-    { icon: Plane,      label: 'By Air',  text: dest.howToReach.byAir  },
-    { icon: TrainFront, label: 'By Rail', text: dest.howToReach.byRail },
-    { icon: Bus,        label: 'By Road', text: dest.howToReach.byRoad },
+    { icon: Plane,      color: 'bg-sky-600',     label: 'By Air',  text: dest.howToReach.byAir  },
+    { icon: TrainFront, color: 'bg-violet-600',  label: 'By Rail', text: dest.howToReach.byRail },
+    { icon: Bus,        color: 'bg-emerald-600', label: 'By Road', text: dest.howToReach.byRoad },
   ]
 
   return (
@@ -25,7 +25,7 @@ export default function PlanYourVisit({ dest }: { dest: Destination }) {
             <div className="space-y-5">
               {routes.map((row) => (
                 <div key={row.label} className="flex gap-4">
-                  <div className="w-9 h-9 rounded-full bg-gray-900 flex items-center justify-center flex-shrink-0">
+                  <div className={`w-9 h-9 rounded-full ${row.color} flex items-center justify-center flex-shrink-0`}>
                     <row.icon className="w-4 h-4 text-white" />
                   </div>
                   <div>
@@ -56,13 +56,13 @@ export default function PlanYourVisit({ dest }: { dest: Destination }) {
           {/* Travel tips */}
           <div className="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm">
             <h3 className="flex items-center gap-2 text-base font-bold text-gray-900 mb-5">
-              <Lightbulb className="w-4 h-4 text-gray-400" />
+              <Lightbulb className="w-4 h-4 text-amber-500" />
               Travel Tips
             </h3>
             <ul className="space-y-3">
               {dest.travelTips.map((tip) => (
                 <li key={tip} className="flex items-start gap-3 text-sm text-gray-600 leading-relaxed">
-                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-gray-900 flex-shrink-0" />
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-emerald-500 flex-shrink-0" />
                   {tip}
                 </li>
               ))}
@@ -72,7 +72,7 @@ export default function PlanYourVisit({ dest }: { dest: Destination }) {
           {/* Local food */}
           <div className="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm">
             <h3 className="flex items-center gap-2 text-base font-bold text-gray-900 mb-5">
-              <UtensilsCrossed className="w-4 h-4 text-gray-400" />
+              <UtensilsCrossed className="w-4 h-4 text-rose-500" />
               What to Eat
             </h3>
             <div className="flex flex-wrap gap-2">

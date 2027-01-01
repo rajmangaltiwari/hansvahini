@@ -37,7 +37,7 @@ export default function PopularPlaces({ dest }: { dest: Destination }) {
                 <div className="flex items-start justify-between gap-3 mb-3">
                   <h3 className="text-base font-bold text-gray-900 leading-snug">{place.name}</h3>
                   <span className="inline-flex items-center gap-1 text-[11px] text-gray-500 flex-shrink-0 mt-0.5">
-                    <Clock className="w-3 h-3" /> {place.timeNeeded}
+                    <Clock className="w-3 h-3 text-sky-500" /> {place.timeNeeded}
                   </span>
                 </div>
                 <p className="text-sm text-gray-600 leading-relaxed">{place.description}</p>

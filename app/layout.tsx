@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Geist } from 'next/font/google'
 import './globals.css'
 import PopUpEnquiryForm from '@/src/components/PopUpEnquiryForm'
+import SmoothScroll from '@/src/components/SmoothScroll'
 import { listDestinations } from '@/src/lib/queries/destinations'
 
 const geist = Geist({
@@ -22,6 +23,7 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="en" data-scroll-behavior="smooth" className={`${geist.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-white text-gray-900">
+        <SmoothScroll />
         {children}
         {/* Timed enquiry pop-up — appears 10s after arrival, once per page load */}
         <PopUpEnquiryForm destinations={destinationNames} />

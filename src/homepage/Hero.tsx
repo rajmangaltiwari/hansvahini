@@ -1,4 +1,6 @@
-import HeroGlobe from './HeroGlobe'
+/** Screens taller than this get the portrait cut of the video. */
+const TALL = '(max-aspect-ratio: 3/4)'
+const MOTION_OK = '(prefers-reduced-motion: no-preference)'
 
 /**
  * A word of the headline, revealed by sliding out from behind its own clip.
@@ -22,102 +24,105 @@ function Word({
   )
 }
 
+/**
+ * The beach, playing silently on a loop behind the headline.
+ *
+ * The still underneath is the video's own first frame, so the picture is there
+ * at once and the video takes over without a jump. Anyone who has asked for
+ * reduced motion matches neither <source>, so they keep the still and download
+ * no video.
+ *
+ * Footage: https://mixkit.co/free-stock-video/aerial-shot-of-a-beach-with-sea-waves-1087/
+ * (Mixkit Stock Video Free License: commercial use, no attribution needed). Cut
+ * from the 4K file, with its last 1.25s dissolved into its first so it loops.
+ */
+function BeachVideo() {
+  return (
+    <div aria-hidden="true">
+      <picture>
+        <source media={TALL} srcSet="/hero/beach-tall.webp" />
+        <img
+          src="/hero/beach-wide.webp"
+          alt=""
+          fetchPriority="high"
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+      </picture>
+      <video
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        tabIndex={-1}
+        className="absolute inset-0 w-full h-full object-cover"
+      >
+        <source media={`${MOTION_OK} and ${TALL}`} src="/hero/beach-tall.mp4" type="video/mp4" />
+        <source media={MOTION_OK} src="/hero/beach-wide.mp4" type="video/mp4" />
+      </video>
+    </div>
+  )
+}
+
 export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center overflow-hidden"
+      className="relative min-h-[calc(100svh-4rem)] scroll-mt-16 flex items-center overflow-hidden bg-gray-900"
     >
-      {/* Background image, drifting slowly. Scaling overflows the section, which clips it. */}
+      <BeachVideo />
+
+      {/* Shade only where the copy sits, so the rest of the picture stays clear:
+          from the left on wide screens, all over on narrow ones. */}
       <div
-        className="hero-zoom absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: "url('/images/hero.jpg')" }}
+        className="absolute inset-0 bg-black/40 lg:bg-transparent lg:bg-gradient-to-r lg:from-black/70 lg:via-black/30 lg:to-transparent"
         aria-hidden="true"
       />
 
-      {/* Flat scrim for text contrast, then a vignette to pull the eye inward */}
-      <div className="absolute inset-0 bg-black/50" aria-hidden="true" />
-      <div
-        className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,rgba(0,0,0,0.55)_100%)]"
-        aria-hidden="true"
-      />
-
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-28 lg:py-0">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-
-          {/* ── Copy ── */}
-          <div className="text-center lg:text-left">
-            <p
-              className="hero-rise text-sm sm:text-base uppercase tracking-[0.3em] text-gray-200 mb-4 font-light"
-              style={{ animationDelay: '0.1s' }}
-            >
-              Discover · Explore · Experience
-            </p>
-
-            <h1 className="text-4xl sm:text-6xl font-bold text-white leading-tight mb-6">
-              <Word delay={0.25}>Your</Word>{' '}
-              <Word delay={0.34}>Journey,</Word>{' '}
-              {/* Grouped so the drawn rule can span exactly the italic phrase */}
-              <span className="relative inline-block">
-                <Word delay={0.43} className="italic font-light">Our</Word>{' '}
-                <Word delay={0.52} className="italic font-light">Passion</Word>
-                <span
-                  className="hero-rule absolute left-0 right-0 -bottom-1 h-px bg-white/45"
-                  style={{ animationDelay: '1.15s' }}
-                  aria-hidden="true"
-                />
-              </span>
-            </h1>
-
-            <p
-              className="hero-rise text-base sm:text-lg text-gray-200 max-w-xl mx-auto lg:mx-0 mb-10 leading-relaxed"
-              style={{ animationDelay: '0.75s' }}
-            >
-              Handcrafted expeditions to India&apos;s most breathtaking
-              destinations — from the snow-capped peaks of Ladakh to the sacred
-              trails of Kedarnath.
-            </p>
-
-            <div
-              className="hero-rise flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"
-              style={{ animationDelay: '0.9s' }}
-            >
-              <a
-                href="#packages"
-                className="inline-block bg-white text-gray-900 text-sm font-semibold px-8 py-3.5 rounded-full hover:bg-gray-100 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/20 transition-all duration-300"
-              >
-                Explore Packages
-              </a>
-              <a
-                href="#contact"
-                className="inline-block border border-white text-white text-sm font-semibold px-8 py-3.5 rounded-full hover:bg-white/10 hover:-translate-y-0.5 transition-all duration-300"
-              >
-                Plan My Trip
-              </a>
-            </div>
-          </div>
-
-          {/* ── Globe: its own column from `lg`, where there is room for it.
-                 Below that the copy takes the full width and the globe is dropped
-                 rather than shrunk into something illegible. ── */}
-          <div className="hidden lg:flex justify-center">
-            <HeroGlobe />
-          </div>
-        </div>
-      </div>
-
-      {/* Scroll indicator — the line grows down, then retracts from the top */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2">
-        {/* hero-rise animates `transform`, so it cannot share an element with the
-            centring translate — it would knock it out for the duration. */}
-        <div
-          className="hero-rise flex flex-col items-center gap-3 text-white/60"
-          style={{ animationDelay: '1.4s' }}
-        >
-          <span className="text-xs tracking-widest uppercase">Scroll</span>
-          <span className="relative block w-px h-10 bg-white/15 overflow-hidden" aria-hidden="true">
-            <span className="hero-scroll absolute inset-0 bg-white/70" />
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-28 text-center lg:text-left">
+        <h1 className="text-4xl sm:text-6xl xl:text-7xl font-bold text-white leading-tight mb-6">
+          <span className="block">
+            <Word delay={0.1}>See</Word>{' '}
+            <Word delay={0.19}>India,</Word>
           </span>
+          {/* Grouped so the drawn rule can span exactly the italic phrase */}
+          <span className="relative inline-block">
+            <Word delay={0.28} className="italic font-light">from</Word>{' '}
+            <Word delay={0.37} className="italic font-light">sea</Word>{' '}
+            <Word delay={0.46} className="italic font-light">to</Word>{' '}
+            <Word delay={0.55} className="italic font-light">summit</Word>
+            <span
+              className="hero-rule absolute left-0 right-0 -bottom-1 h-px bg-white/45"
+              style={{ animationDelay: '1.15s' }}
+              aria-hidden="true"
+            />
+          </span>
+        </h1>
+
+        <p
+          className="hero-rise text-base sm:text-lg text-gray-100 max-w-xl mx-auto lg:mx-0 mb-10 leading-relaxed"
+          style={{ animationDelay: '0.75s' }}
+        >
+          Quiet beaches in the Andamans, high passes in Ladakh, the old trail to
+          Kedarnath. Tell us where you want to go and we&apos;ll plan the rest.
+        </p>
+
+        <div
+          className="hero-rise flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"
+          style={{ animationDelay: '0.9s' }}
+        >
+          <a
+            href="#packages"
+            className="inline-block bg-white text-gray-900 text-sm font-semibold px-8 py-3.5 rounded-full hover:bg-gray-100 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/20 transition-all duration-300"
+          >
+            Explore Packages
+          </a>
+          <a
+            href="#contact"
+            className="inline-block border border-white text-white text-sm font-semibold px-8 py-3.5 rounded-full hover:bg-white/10 hover:-translate-y-0.5 transition-all duration-300"
+          >
+            Plan My Trip
+          </a>
         </div>
       </div>
     </section>

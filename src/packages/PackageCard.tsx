@@ -43,20 +43,20 @@ export default function PackageCard({
               </span>
             )}
             {discount > 0 && (
-              <span className="bg-white/90 backdrop-blur-sm text-gray-900 text-[11px] font-bold px-3 py-1 rounded-full shadow">
+              <span className="bg-white text-red-600 text-[11px] font-bold px-3 py-1 rounded-full shadow">
                 {discount}% off
               </span>
             )}
           </div>
 
-          <div className="absolute top-4 right-4 bg-white text-gray-900 text-xs font-bold px-3 py-1 rounded-full shadow">
+          <div className="absolute top-4 right-4 bg-white text-emerald-700 text-xs font-bold px-3 py-1 rounded-full shadow">
             {formatPrice(pkg.price)}
             <span className="font-normal text-gray-500"> /person</span>
           </div>
 
           <div className="absolute bottom-4 left-4">
             <span className="inline-flex items-center gap-1.5 bg-black/50 backdrop-blur-sm text-white text-[11px] px-3 py-1 rounded-full">
-              <MapPin className="w-3 h-3" />
+              <MapPin className="w-3 h-3 text-rose-400" />
               {pkg.destinationName}
             </span>
           </div>
@@ -66,7 +66,7 @@ export default function PackageCard({
           <div className="flex items-start justify-between gap-3 mb-3">
             <h3 className="text-lg font-bold text-gray-900 leading-snug">{pkg.title}</h3>
             <span className="flex items-center gap-1 text-xs flex-shrink-0 mt-1">
-              <Star className="w-3.5 h-3.5 fill-gray-900 text-gray-900" />
+              <Star className="w-3.5 h-3.5 fill-yellow-400 text-yellow-400" />
               <span className="font-semibold text-gray-900">{pkg.rating}</span>
               <span className="text-gray-400">({pkg.reviews})</span>
             </span>
@@ -81,11 +81,11 @@ export default function PackageCard({
           {/* Meta row */}
           <div className="flex flex-wrap gap-x-4 gap-y-2 mt-4 text-xs text-gray-500">
             <span className="inline-flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5" />
+              <Clock className="w-3.5 h-3.5 text-sky-500" />
               {pkg.durationDays} Days / {pkg.durationNights} Nights
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Users className="w-3.5 h-3.5" /> {pkg.groupSize}
+              <Users className="w-3.5 h-3.5 text-violet-500" /> {pkg.groupSize}
             </span>
           </div>
 
@@ -93,7 +93,7 @@ export default function PackageCard({
           <ul className="space-y-1.5 mt-4">
             {pkg.highlights.slice(0, shownHighlights).map((point) => (
               <li key={point} className="flex items-start gap-2 text-sm text-gray-600">
-                <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-gray-400 flex-shrink-0" />
+                <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-emerald-500 flex-shrink-0" />
                 {point}
               </li>
             ))}
@@ -118,10 +118,10 @@ export default function PackageCard({
         <div className="flex items-end justify-between border-t border-gray-100 pt-4 mb-4">
           <div>
             <p className="text-[11px] uppercase tracking-widest text-gray-400">Starting from</p>
-            <p className="text-xl font-bold text-gray-900 leading-tight">
+            <p className="text-xl font-bold text-emerald-700 leading-tight">
               {formatPrice(pkg.price)}
               {pkg.oldPrice && (
-                <span className="ml-2 text-sm font-normal text-gray-400 line-through">
+                <span className="ml-2 text-sm font-normal text-red-600 line-through">
                   {formatPrice(pkg.oldPrice)}
                 </span>
               )}

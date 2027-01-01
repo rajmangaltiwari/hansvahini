@@ -31,10 +31,10 @@ export default async function Hero({ dest }: { dest: Destination }) {
             <h1 className="text-3xl sm:text-5xl font-bold text-white">{dest.name}</h1>
             <div className="flex flex-wrap gap-3 mt-4">
               {[
-                { icon: <MapPin className="w-3.5 h-3.5" />,       text: dest.region },
-                { icon: <CalendarDays className="w-3.5 h-3.5" />, text: dest.bestTime },
-                { icon: <MountainSnow className="w-3.5 h-3.5" />, text: dest.difficulty },
-                { icon: <Star className="w-3.5 h-3.5" />,         text: `${dest.rating} (${dest.reviews} reviews)` },
+                { icon: <MapPin className="w-3.5 h-3.5 text-rose-400" />,                 text: dest.region },
+                { icon: <CalendarDays className="w-3.5 h-3.5 text-violet-300" />,         text: dest.bestTime },
+                { icon: <MountainSnow className="w-3.5 h-3.5 text-emerald-300" />,        text: dest.difficulty },
+                { icon: <Star className="w-3.5 h-3.5 fill-yellow-400 text-yellow-400" />, text: `${dest.rating} (${dest.reviews} reviews)` },
               ].map((chip) => (
                 <span key={chip.text} className="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-sm text-white text-xs px-3 py-1.5 rounded-full">
                   {chip.icon} {chip.text}
@@ -47,7 +47,7 @@ export default async function Hero({ dest }: { dest: Destination }) {
             href="#packages"
             className="inline-flex items-center gap-2 bg-white text-gray-900 text-sm font-semibold px-6 py-3 rounded-full hover:bg-gray-100 transition-colors"
           >
-            <Package className="w-4 h-4" />
+            <Package className="w-4 h-4 text-sky-500" />
             See {packageCount} {packageCount === 1 ? 'Package' : 'Packages'}
           </a>
         </div>

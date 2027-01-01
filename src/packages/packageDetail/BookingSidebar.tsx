@@ -9,10 +9,10 @@ export default function BookingSidebar({ pkg }: { pkg: TravelPackage }) {
         {/* Price + CTAs */}
         <div className="bg-white border border-gray-100 rounded-2xl shadow-sm p-6">
           <p className="text-xs uppercase tracking-widest text-gray-400 mb-1">Book This Trip</p>
-          <p className="text-3xl font-bold text-gray-900 mb-1">
+          <p className="text-3xl font-bold text-emerald-700 mb-1">
             {formatPrice(pkg.price)}
             {pkg.oldPrice && (
-              <span className="ml-2 text-base font-normal text-gray-400 line-through">
+              <span className="ml-2 text-base font-normal text-red-600 line-through">
                 {formatPrice(pkg.oldPrice)}
               </span>
             )}

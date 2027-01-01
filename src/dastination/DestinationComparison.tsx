@@ -69,7 +69,7 @@ export default async function DestinationComparison() {
                       {dest.difficulty}
                     </span>
                   </td>
-                  <td className="px-5 py-4 text-sm font-bold text-gray-900 whitespace-nowrap">
+                  <td className="px-5 py-4 text-sm font-bold text-emerald-700 whitespace-nowrap">
                     {formatPrice(prices[dest.slug] ?? 0)}
                   </td>
                   <td className="px-5 py-4 whitespace-nowrap">

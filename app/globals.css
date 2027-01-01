@@ -18,9 +18,12 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Smooth scrolling for anchor links */
-html {
-  scroll-behavior: smooth;
+/* Smooth scrolling for anchor links. Lenis (SmoothScroll.tsx) takes over from
+   this on the public site; it still covers the admin panel. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 /*
@@ -84,18 +87,7 @@ html {
  * simply renders finished rather than staying invisible.
  */
 
-/* Slow cinematic drift across the backdrop. Alternating means it never lands
-   on a hard stop the way a one-way Ken Burns does. */
-@keyframes hero-zoom {
-  from { transform: scale(1); }
-  to   { transform: scale(1.12); }
-}
-
-.hero-zoom {
-  animation: hero-zoom 36s ease-in-out infinite alternate;
-}
-
-/* Fade up, used for the eyebrow, the paragraph and the buttons. */
+/* Fade up, used for the paragraph and the buttons. */
 @keyframes hero-rise {
   from {
     opacity: 0;
@@ -140,91 +132,10 @@ html {
   animation: hero-rule 1.2s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
-/* Scroll cue: the line grows downward, then retracts from the top, forever. */
-@keyframes hero-scroll {
-  0%        { transform: scaleY(0); transform-origin: top; }
-  45%       { transform: scaleY(1); transform-origin: top; }
-  55%       { transform: scaleY(1); transform-origin: bottom; }
-  100%      { transform: scaleY(0); transform-origin: bottom; }
-}
-
-.hero-scroll {
-  animation: hero-scroll 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-}
-
-/*
- * Hero globe and flight path.
- *
- * The path below is in the 520x520 coordinate space of HeroGlobe's box, and is
- * the same tilted ellipse (centre 260,260 · rx 235 · ry 110 · -20deg) drawn as
- * the dashed route in that SVG. Change one and you must change the other.
- */
-@keyframes hero-orbit {
-  from { offset-distance: 0%; }
-  to   { offset-distance: 100%; }
-}
-
-.hero-plane {
-  offset-path: path("M 480.8,179.6 A 235,110 -20 1,1 39.2,340.4 A 235,110 -20 1,1 480.8,179.6");
-  /* Turns the aircraft into the direction of travel, so it banks around the ellipse. */
-  offset-rotate: auto;
-  animation: hero-orbit 26s linear infinite;
-}
-
-/* Dashes crawling along the route, so the line itself feels travelled. */
-@keyframes hero-route {
-  to { stroke-dashoffset: -24; }
-}
-
-.hero-route {
-  animation: hero-route 2.4s linear infinite;
-}
-
-/* The globe settling into place on load, alongside the copy on the left.
-   Deliberately slower than the text: it is scenery, so it should arrive last. */
-@keyframes hero-globe-in {
-  from {
-    opacity: 0;
-    transform: scale(0.9);
-  }
-}
-
-.hero-globe-in {
-  animation: hero-globe-in 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.55s backwards;
-}
-
-/* Waypoints breathing. The second is offset so they never pulse in lockstep. */
-@keyframes hero-ping {
-  0%, 100% { transform: scale(0.7); opacity: 0.55; }
-  50%      { transform: scale(1.25); opacity: 0.1; }
-}
-
-.hero-ping {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: hero-ping 3.6s ease-in-out infinite;
-}
-
-.hero-ping-late {
-  animation-delay: 1.8s;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .hero-zoom,
   .hero-rise,
   .hero-mask > span,
-  .hero-rule,
-  .hero-scroll,
-  .hero-route,
-  .hero-ping,
-  .hero-globe-in {
+  .hero-rule {
     animation: none;
-  }
-
-  /* With the orbit stopped, park the aircraft at a sensible point on the route
-     rather than leaving it at the path's arbitrary start. */
-  .hero-plane {
-    animation: none;
-    offset-distance: 62%;
   }
 }
